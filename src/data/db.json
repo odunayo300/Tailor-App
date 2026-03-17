@@ -1,0 +1,34 @@
+{
+  "catalogue": [
+    {
+      "id": "1",
+      "name": "corset",
+      "price": "$100",
+      "image": "../assets/Tailor1.png"
+    },
+    {
+      "id": "2",
+      "name": "suit",
+      "price": "$100",
+      "image": "../assets/Tailor1.png"
+    },
+    {
+      "id": "3",
+      "name": "Palazo",
+      "price": "$100",
+      "image": "../assets/Tailor1.png"
+    },
+    {
+      "id": "4",
+      "name": "Trouser",
+      "price": "$100",
+      "image": "../assets/Tailor1.png"
+    },
+    {
+      "id": "5",
+      "name": "Agbada",
+      "price": "$100",
+      "image": "../assets/Tailor1.png"
+    }
+  ]
+}
