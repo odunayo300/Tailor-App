@@ -1,34 +1,139 @@
 {
+  "measurement": [],
   "catalogue": [
     {
-      "id": "1",
-      "name": "corset",
-      "price": "$100",
-      "image": "../assets/Tailor1.png"
+      "name": "Senator ",
+      "image": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/cd99d2c6-4d75-46b4-8137-319559daa629.png",
+      "price": "₦15,000.00",
+      "id": 1
     },
     {
-      "id": "2",
-      "name": "suit",
-      "price": "$100",
-      "image": "../assets/Tailor1.png"
-    },
-    {
-      "id": "3",
-      "name": "Palazo",
-      "price": "$100",
-      "image": "../assets/Tailor1.png"
-    },
-    {
-      "id": "4",
-      "name": "Trouser",
-      "price": "$100",
-      "image": "../assets/Tailor1.png"
-    },
-    {
-      "id": "5",
-      "name": "Agbada",
-      "price": "$100",
-      "image": "../assets/Tailor1.png"
+      "name": "Senator ",
+      "image": "file:///data/user/0/host.exp.exponent/cache/ImagePicker/ee3acb37-e748-44a8-83a5-35370c65886d.png",
+      "price": "",
+      "id": 2
     }
-  ]
+  ],
+  "invoice": [
+    {
+      "clientName": "Mrs isaac",
+      "createdAt": "2026-08-11T07:24:13.397Z",
+      "items": [
+        {
+          "id": "l714yvhX6nTrK5eBSNP6D",
+          "description": "Palazzo",
+          "price": "5000",
+          "quantity": "2",
+          "amount": 10000
+        },
+        {
+          "id": "JpYJ_KrTKX4NUw3gquXrp",
+          "description": "Bubu",
+          "price": "10000",
+          "quantity": "3",
+          "amount": 30000
+        }
+      ],
+      "discount": "",
+      "note": "This is the price",
+      "totalAmount": 40000,
+      "finalTotal": 40000,
+      "discountValue": 0,
+      "id": 1
+    },
+    {
+      "clientName": "Mayowa",
+      "createdAt": "2026-08-11T07:50:01.063Z",
+      "items": [
+        {
+          "id": "3Dtv-cyorjd1W3bNqkvuQ",
+          "description": "Palazzo",
+          "price": "5000",
+          "quantity": "2",
+          "amount": 10000
+        },
+        {
+          "id": "lve51mw628kJjrodAkIk8",
+          "description": "Giwn",
+          "price": "2000",
+          "quantity": "1",
+          "amount": 2000
+        }
+      ],
+      "discount": "",
+      "note": "",
+      "totalAmount": 12000,
+      "finalTotal": 12000,
+      "discountValue": 0,
+      "id": 2
+    },
+    {
+      "clientName": "Mrs Adelaide ",
+      "createdAt": "2026-08-12T02:13:55.567Z",
+      "items": [
+        {
+          "id": "aWj1XgKCH2vqnVEgo_bsO",
+          "description": "Shirt",
+          "price": "5000",
+          "quantity": "1",
+          "amount": 5000
+        },
+        {
+          "id": "SEqs_p6a2xgy-QR8HZAGh",
+          "description": "Native",
+          "price": "25000",
+          "quantity": "3",
+          "amount": 75000
+        },
+        {
+          "id": "A5UrPbXAXuHhBB1vEyPsd",
+          "description": "Palazzo",
+          "price": "12000",
+          "quantity": "2",
+          "amount": 24000
+        },
+        {
+          "id": "AKL8XLL7bT4y6d44x0jLZ",
+          "description": "Corset",
+          "price": "150000",
+          "quantity": "1",
+          "amount": 150000
+        },
+        {
+          "id": "Hgx9dzm391N9LkzBjEeaX",
+          "description": "Abaya",
+          "price": "20000",
+          "quantity": "3",
+          "amount": 60000
+        },
+        {
+          "id": "GwRB0z44pA_b2xYb05QSG",
+          "description": "Bubu gown",
+          "price": "12000",
+          "quantity": "2",
+          "amount": 24000
+        },
+        {
+          "id": "BJC-9mm5bMgI81kxx37mF",
+          "description": "Shirt and palazzo",
+          "price": "15000",
+          "quantity": "2",
+          "amount": 30000
+        }
+      ],
+      "discount": "10",
+      "note": "",
+      "totalAmount": 368000,
+      "finalTotal": 331200,
+      "discountValue": 36800,
+      "id": 3
+    }
+  ],
+  "profile": {
+    "id": "1",
+    "email": "khultureClothingIdan300@gmail.com",
+    "brandName": "khulture Clothing",
+    "phoneNumber": "09022203727",
+    "address": "64, yetunde, ayobo"
+  }
 }

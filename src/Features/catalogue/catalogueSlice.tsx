@@ -1,12 +1,10 @@
+import { catalogueItem } from "../../app/catalogue";
 import { apiSlice } from "../api/apiSlice";
 
-export const extendApiSlice = apiSlice.injectEndpoints({
+export const catalogueApiSlice = apiSlice.injectEndpoints({
   endpoints: (build) => ({
-    getCatalogueData: build.query({
+    getCatalogueData: build.query<catalogueItem[], void>({
       query: () => "/catalogue",
-      transformResponse: (responseData) => {
-        return responseData;
-      },
       providesTags: ["Catalogue"],
     }),
 
@@ -21,7 +19,7 @@ export const extendApiSlice = apiSlice.injectEndpoints({
 
     deleteCatalogue: build.mutation({
       query: ({ id }) => ({
-        url: `/catalogue${id}`,
+        url: `/catalogue/${id}`,
         method: "DELETE",
         // body: id
       }),
@@ -34,4 +32,4 @@ export const {
   useGetCatalogueDataQuery,
   useAddCatalogueMutation,
   useDeleteCatalogueMutation,
-} = extendApiSlice;
+} = catalogueApiSlice;

@@ -1,54 +1,27 @@
 import { Feather, Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  FlatList,
-  Modal,
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import BottomNav from "../component/BottomNav";
 import Header from "../component/Header";
-import {
-  deleteClient,
-  selectAllClientInfo,
-} from "../Features/client/clientSlice";
 
 function home() {
-  const AllclientInfo = useSelector(selectAllClientInfo);
   const dispatch = useDispatch();
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
   const [selectedClient, setSelectedClient] = useState<any | null>(null);
   const [searchText, setSearchText] = useState("");
 
-  const ToMeasurement = () => {
-    router.push("../measurement");
-  };
-
   const onPressDelete = (item: any) => {
     setSelectedClient(item);
     setConfirmModalVisible(true);
   };
-
-  const confirmDelete = () => {
-    if (selectedClient) {
-      // dispatching, literally deleting users object from the array cientInfo
-      dispatch(deleteClient(selectedClient.id));
-    }
-    setConfirmModalVisible(false);
-    setSelectedClient(null);
-  };
-
-  // searching client name
-  const filteredClients = AllclientInfo.filter((client: any) =>
-    client.clientName.toLowerCase().includes(searchText.toLowerCase()),
-  );
 
   // rendering clientInfo array, same as mapping thorugh it.
   const renderItem = ({ item }: any) => (
@@ -95,7 +68,7 @@ function home() {
     </TouchableOpacity>
   );
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <Header />
       {/* the search customer input */}
       <View style={styles.searchContainer}>
@@ -113,30 +86,19 @@ function home() {
           onChangeText={(text) => setSearchText(text)}
         />
       </View>
-      <FlatList
-        data={Array.isArray(filteredClients) ? filteredClients : []}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={renderItem}
-        contentContainerStyle={{ padding: 12 }}
-        ListEmptyComponent={
-          <Text style={{ textAlign: "center", marginTop: 24, color: "#666" }}>
-            No measurement yet
-          </Text>
-        }
-      />
+
       {/* Add measurement button navigation */}
       <TouchableOpacity
-        style={styles.measurementButton}
-        onPress={ToMeasurement}
+        onPress={() => router.push("../addMeasurement")}
+        style={styles.addButton}
       >
-        <Ionicons name="add" size={26} color={"white"} />
-        <Text style={styles.measureText}>Measurement</Text>
+        <Ionicons name="add" size={32} color="#fff" />
       </TouchableOpacity>
 
       <BottomNav />
 
       {/* Confirmation modal */}
-      <Modal
+      {/* <Modal
         visible={confirmModalVisible}
         transparent
         animationType="fade"
@@ -150,7 +112,7 @@ function home() {
             </Text>
 
             <View style={styles.modalButtons}>
-              <Pressable style={styles.modalButtonLeft} onPress={confirmDelete}>
+              <Pressable style={styles.modalButtonLeft}>
                 <Text style={styles.modalButtonTextLeft}>Yes, delete</Text>
               </Pressable>
 
@@ -163,8 +125,8 @@ function home() {
             </View>
           </View>
         </View>
-      </Modal>
-    </SafeAreaView>
+      </Modal> */}
+    </View>
   );
 }
 const styles = StyleSheet.create({
@@ -260,6 +222,19 @@ const styles = StyleSheet.create({
   modalButtons: {
     flexDirection: "row",
     justifyContent: "space-between",
+  },
+  addButton: {
+    position: "absolute",
+    bottom: 150,
+    right: 30,
+    backgroundColor: "#0A84FF",
+    width: 65,
+    height: 65,
+    borderRadius: 50,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 8,
+    zIndex: 10,
   },
   modalButtonLeft: {
     flex: 1,

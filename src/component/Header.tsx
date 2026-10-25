@@ -1,25 +1,45 @@
 import {
-    DancingScript_700Bold,
-    useFonts,
+  DancingScript_700Bold,
+  useFonts,
 } from "@expo-google-fonts/dancing-script";
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { designerData } from "./data";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useGetProfileQuery } from "../Features/brandProfile/profileSlice";
 
 export default function Header() {
+  const { data: profile, isLoading, isError } = useGetProfileQuery();
+
   const [fontsLoaded] = useFonts({
     DancingScript_700Bold,
   });
+
+  if (isLoading || !fontsLoaded) {
+    return (
+      <ActivityIndicator
+        size="large"
+        color="#417BEB"
+        style={{ flex: 1, justifyContent: "flex-start", alignItems: "center" }}
+      />
+    );
+  }
+
+  if (isError) {
+    return (
+      <View
+        style={{ flex: 1, justifyContent: "flex-start", alignItems: "center" }}
+      >
+        <Text style={{ fontSize: 10, color: "red" }}>
+          Error fetching profile data
+        </Text>
+      </View>
+    );
+  }
+
   if (!fontsLoaded) {
     return null;
   }
   return (
     <View style={styles.header}>
-      {designerData.map((data) => (
-        <Text key={data.id} style={styles.brandName}>
-          {data.brandName}
-        </Text>
-      ))}
+      <Text style={styles.brandName}>{profile?.brandName}</Text>
     </View>
   );
 }
